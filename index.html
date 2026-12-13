@@ -25,3 +25,4 @@
 <script>
 const n=document.querySelector('nav'),m=document.querySelector('#menu');m.onclick=()=>m.setAttribute('aria-expanded',n.classList.toggle('open'));document.querySelector('header').addEventListener('click',e=>{if(e.target.closest('a')){n.classList.remove('open');m.setAttribute('aria-expanded','false')}});onscroll=()=>{let s=[...document.querySelectorAll('section')].filter(x=>x.getBoundingClientRect().top<160).pop();for(let a of n.children)a.classList.toggle('active',a.hash==='#'+s?.id)}
 </script></html>
+<!-- LCNC Research Laboratory | University of Chittagong -->
