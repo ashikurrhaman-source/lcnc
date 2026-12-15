@@ -53,3 +53,28 @@ figcaption a,#hint,.motion{flex-shrink:0;white-space:nowrap}figcaption a .extern
 .tools input,.tools select{background:white;border:1px solid #8fbcb8;border-radius:12px;color:#123944;font:inherit;padding:12px 16px;max-width:100%}.tools input{flex:1 1 260px;min-width:0}
 #status,.count{color:#41646b;font-size:.92rem}.more{margin-top:24px}
 [hidden]{display:none!important}
+#impact,#network,#highlights{background:#fff;border-block:1px solid #e0eeeb}
+#highlights,#network{background:linear-gradient(120deg,#f4fbfa,#eaf6f3)}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);margin:32px 0 20px;border-block:1px solid #bdded9;padding:26px 0;gap:24px}
+.metrics div{color:#41646b;border-left:2px solid #65c0ac;padding-left:22px;font-size:15px}
+.metrics b{display:block;font:normal clamp(36px,4.6vw,74px)/1.14 Georgia;color:#006d64;font-variant-numeric:lining-nums}
+p.note{max-width:94ch;color:#4c6971;font-size:14px;line-height:1.65}
+#professor .portrait{transform:rotate(-1.5deg);padding:10px 10px 20px;border-radius:6px}
+#professor .portrait img{border-radius:3px}#professor .time{border:none;padding:0}
+.time b{display:block;border-top:1px solid #afd7cf;padding-top:12px}
+.feature{display:flex;flex-direction:column;border-radius:16px;background:white;border:1px solid #c9e5de;padding:clamp(20px,2.3vw,38px);height:100%;box-shadow:0 6px 16px #11394a06}
+.feature small,.feature strong{color:#006d64;font-size:14px}.feature h3{font:normal clamp(25px,2vw,38px)/1.1 Georgia;overflow-wrap:anywhere;margin:24px 0 0}.feature p{font-size:16px;margin:16px 0 30px}.feature strong{margin-top:auto}
+.atlas{display:grid;grid-template-columns:minmax(0,2fr) minmax(270px,1fr);align-items:center;gap:4%;margin:32px 0}
+#globe{aspect-ratio:360/143}#world{display:block;width:100%;overflow:visible}#world circle{cursor:pointer;fill:#00635b;stroke:#fff;stroke-width:.4}#world circle.active,#world circle[data-code=BD]{fill:#bc7017;r:2.4px}
+.country{padding:25px;background:white;border:1px solid #c9e5de;border-radius:16px;min-width:0}.country label{color:#41646b;font-size:14px}.country select{display:block;width:100%;padding:10px 4px;border:0;border-bottom:1px solid #bad7d1;background:white;font:26px Georgia;color:#00665e}
+#joint p{font-size:15px}#joint a{display:block;font-size:15px;overflow-wrap:anywhere;line-height:1.4;margin-top:16px}#joint a:hover{text-decoration:underline}
+#light{padding:14px;border:0;max-width:min(94vw,850px);border-radius:16px;color:#123944}
+#light img{display:block;width:100%;max-height:65vh;object-fit:contain}
+#light::backdrop{background:#072f3ceb}#light button{border:0;border-radius:50%;background:#e2f6ef;color:#00665e;cursor:pointer;font-size:23px;min-width:44px;height:44px}
+#light .row{display:flex;gap:14px}#light p{font-size:14px;text-align:center}.close-photo{position:absolute;right:22px;top:22px}
+.tools input{min-width:0}.tools select{min-height:48px}.paper{gap:6px;grid-template-columns:9% minmax(0,1fr) 5%}
+.paper small{display:block;line-height:1.55}.paper strong{overflow-wrap:anywhere}
+@media(max-width:1000px){.atlas{grid-template-columns:1fr;gap:16px}.metrics{grid-template-columns:1fr 1fr}.feature{height:auto}#highlights .grid{grid-template-columns:1fr}}
+@media(max-width:760px){.metrics div{padding-left:14px}.country{padding:18px}.tools{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tools input,.tools select:last-child{grid-column:1/-1}.tools select{width:100%;padding:9px}.paper{grid-template-columns:43px minmax(0,1fr) 16px}.tag{overflow-wrap:anywhere}.record .actions{flex-wrap:wrap}#professor .portrait{transform:none;max-width:310px;margin:auto;display:block}.feature p{margin-bottom:16px}.bio .actions{flex-wrap:wrap}}
+@media(prefers-reduced-motion:no-preference){.feature,.photos img,.portrait{transition:transform .25s,box-shadow .25s}.feature:hover,.photos a:hover img,#professor .portrait:hover{transform:translateY(-4px);box-shadow:0 14px 35px #11394a15}}
+#world{height:auto;stroke:none;stroke-width:0}#world circle{stroke-width:.45}#world #route{stroke-width:.65}#network{scroll-margin-top:20px}
