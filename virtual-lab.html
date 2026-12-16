@@ -1,0 +1,123 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Virtual Lab | LCNC Lab CU</title><meta name="description" content="Explore ten interactive chemistry activities, from folding filter paper to building nucleosides."><link rel="canonical" href="https://ashikurrhaman-source.github.io/lcnc/virtual-lab.html"><link rel="icon" href="lcnc.jpg"><style>
+*{box-sizing:border-box}body{margin:0;background:#f5f9f8;font:15px/1.5 Arial;color:#103646;--t:#006e66}a{color:var(--t);text-decoration:none}button,select,input{font:inherit;accent-color:var(--t)}button,select{cursor:pointer;color:inherit;background:white;border:1px solid #c8deda;border-radius:10px;padding:10px 13px}button:hover,a:hover{color:#00867b}button:hover{border-color:var(--t)}header,header a,.row,.controls,.bar{display:flex;align-items:center;gap:12px}header,.row,.bar{justify-content:space-between}header{background:white;padding:13px 5%;border-bottom:1px solid #d4e7e2}header a{font-weight:bold}header img{height:44px}header small{display:block;color:#47666a;font-weight:400}main{max-width:1480px;width:90%;margin:32px auto}.label{letter-spacing:1.9px;font-size:11px;text-transform:uppercase;color:var(--t);font-weight:bold}h1,h2,h3{font:normal clamp(36px,4vw,60px)/1.12 Georgia;margin:6px 0;letter-spacing:-.035em}h2{font-size:clamp(24px,2.3vw,36px)}h3{font-size:23px}.layout{display:grid;grid-template-columns:245px 1fr;gap:22px;margin-top:22px}aside,article,details{background:white;border:1px solid #dbe8e6;border-radius:20px;padding:20px}aside{padding:19px 12px;align-self:start}aside .label{padding:0 10px}nav button{width:100%;text-align:left;border-color:transparent;display:flex;gap:12px;margin:3px 0;align-items:center;font-size:14px}nav b{font-size:12px;color:#658681}nav button[aria-current=true],.primary{background:var(--t);color:white;border-color:var(--t)}nav button[aria-current=true] b{color:#c2f1e4}nav button:hover:not([aria-current=true]){background:#edf7f4}.primary:hover{background:#005954;color:white}p{margin:6px 0;color:#47636b}.bar{flex-wrap:wrap;margin:14px 0}article{min-width:0}.controls{flex-wrap:wrap;font-size:14px}select{max-width:100%}.scene{position:relative;border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,white,#dff2ef);border:1px solid #d6e9e6}.scene svg{display:block;width:100%;height:clamp(260px,25vw,370px)}.scene.over{outline:3px solid #049c8b}.rail{display:flex;gap:5px;margin:18px 0 12px}.rail i{height:4px;background:#e2eeeb;flex:1;border-radius:8px}.rail .on{background:var(--t)}#tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}#tools button{font-size:14px;display:flex;gap:8px;align-items:center;padding:10px 13px}#tools button svg{width:30px;height:32px;pointer-events:none}#tools button:disabled{opacity:.48;cursor:default}#tools .done{background:#eff8f5}#hint{font-size:14px;min-height:21px}#hint.warn{color:#983e10}#task{font-weight:bold;font-size:17px}#result{border-radius:14px;background:#eff8f5;padding:18px;margin-top:14px}#result:empty{display:none}.note{font-size:13px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--t)}details a{text-decoration:underline}#choose{display:none}svg text{font-family:Arial;fill:#174351}.pouring{animation:tilt 1.6s forwards;opacity:0}@keyframes tilt{0%{opacity:0;transform:translate(-30px,10px)}20%,78%{opacity:1;transform:translate(0)}100%{opacity:0}}.scene svg>g:not(.pouring){animation:fadeIn .32s ease-out}.drop{animation:pour .8s infinite}.grow{animation:fade 1.1s ease-in-out}@keyframes fadeIn{from{opacity:.2}}@keyframes fade{from{opacity:.08;transform:translateY(-9px)}}@keyframes pour{from{transform:translateY(-18px);opacity:0}to{transform:translateY(26px);opacity:1}}
+@media(max-width:900px){main{width:94%;margin:20px auto}.layout{display:block;margin-top:16px}aside{display:none}#choose{display:block;width:100%;margin:12px 0}article{padding:13px}.scene svg{height:auto;min-height:178px}.row{flex-wrap:wrap}header{font-size:13px;padding:10px 3%}header small{display:none}header img{height:34px}header a{gap:5px}#tools button{flex:1;justify-content:center;min-width:115px;font-size:13px;padding:8px}#task{font-size:15px}.controls{gap:8px}.bar{gap:6px}h1{font-size:37px}.label{font-size:10px}.note{font-size:12px}select{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<header><a href="./"><img src="lcnc.jpg" alt=""><img src="cu-crest.png" alt=""><span>LCNC<small>University of Chittagong</small></span></a><a href="research.html">← Research</a></header>
+<main><div class="row"><div><div class="label">LCNC · Interactive chemistry</div><h1>Virtual Lab</h1></div><a href="./#model" class="primary" style="padding:11px 16px;border-radius:24px">3D adenosine model ↗</a></div>
+<div class="layout"><aside><div class="label">10 activities</div><nav></nav><p id="score" class="note"></p></aside><select id="choose" aria-label="Choose activity"></select>
+<article><div class="row"><div><div id="num" class="label"></div><h2></h2></div><button id="reset">↻ Reset</button></div><p id="aim"></p><div class="bar"><div class="controls" id="settings"></div><span class="label">Simulation</span></div><div class="scene" id="bench"></div><div class="rail"></div><div id="task"></div><p id="hint" role="status"></p><div id="tools"></div><div id="result"></div></article></div>
+<p class="note">Educational models with illustrative values. These are not LCNC measurements or instructions for physical experiments. Progress stays in this browser.</p>
+<details><summary>About these simulations &amp; references</summary><p>Separation, carbohydrate identification, optical measurements and molecular assembly are simplified for practice. Compare samples by resetting an activity. Diagrams of sugars and bases show relationships, not atomic geometry.</p><p><a href="https://chemcollective.org/help/vlabUserGuide">ChemCollective virtual labs</a> · <a href="https://edu.rsc.org/download?ac=14445">RSC chromatography</a> · <a href="https://openstax.org/books/organic-chemistry/pages/28-1-nucleotides-and-nucleic-acids">OpenStax nucleic acids</a> · <a href="https://openstax.org/books/chemistry-2e/pages/3-3-molarity">OpenStax molarity</a></p></details></main>
+<script>
+const $=s=>document.querySelector(s), data=[
+['Paper filtration','Separate insoluble particles from a sugar solution.','Chalk + sugar water|Sand + sugar water|Sugar water','Beaker|Funnel|Filter paper|Fold in half|Fold again|Open cone|Fit paper|Pour mixture','Place a collecting beaker.|Set the funnel above the beaker.|Pick up a circular filter paper.|Fold the sheet into a semicircle.|Fold into a quarter circle.|Separate one layer to open the cone.|Seat the cone inside the funnel.|Pour the sample through the paper.'],
+['Starch indicator','Compare the colour of different samples after adding iodine.','Starch|Glucose|Water','Test tube|Add sample|Iodine|Mix','Place the tube in the rack.|Transfer your sample.|Use the iodine dropper.|Mix and observe the final colour.'],
+['Reducing sugars','Compare an idealized Benedict’s test across three samples.','Glucose|Sucrose|Water','Test tube|Add sample|Benedict’s reagent|Virtual bath|Read colour','Set up a test tube.|Add your selected sample.|Add the blue indicator solution.|Run the simulated warming stage.|Inspect the tube for a precipitate.'],
+['Paper chromatography','Compare the travel of two soluble dye markers.','Blue + pink|Green + yellow','Chamber|Paper strip|Spot sample|Develop|Mark front','Set up the developing chamber.|Mark the baseline on the strip.|Spot the dye mixture on the baseline.|Stand the strip with the spot above the liquid.|Mark the solvent front and compare distances.'],
+['Sugar crystallization','Explore the link between water loss and crystal formation.','60 g sugar|30 g sugar|90 g sugar','Dish|Sugar solution|Evaporate|Inspect','Place the crystallizing dish.|Transfer the sugar solution.|Apply the chosen water loss.|Look for crystals in the remaining liquid.'],
+['Serial dilution','Track concentration through two tenfold dilutions.','100 mM|50 mM|20 mM','Tube rack|Stock solution|Transfer 1 mL|Fill to 10 mL|Transfer again|Fill second tube','Place three labelled tubes.|Fill stock tube A.|Transfer a 1 mL aliquot from A to B.|Top up B to 10 mL with water and mix.|Transfer 1 mL from B into C.|Top up C to 10 mL with water and mix.'],
+['Colour measurement','Use an ideal calibration curve to estimate a coloured sample concentration.','Sample A|Sample B|Sample C','Cuvette|Blank|Zero meter|Load sample|Read absorbance','Insert a cuvette.|Fill with the solvent blank.|Set the baseline to zero.|Replace the blank with your selected sample.|Measure the absorbance.'],
+['Ribose comparison','Identify the group at carbon 2′ in an RNA or DNA sugar.','RNA sugar|DNA sugar','Sugar ring|Locate 2′|OH group|H atom','Place a five-membered sugar ring.|Locate the 2′ carbon.|Choose the correct group at 2′.'],
+['Build a nucleoside','Combine a sugar and a base in a molecular diagram.','Adenine|Uracil|Cytosine|Guanine','Ribose|Select base|Link at 1′|Identify','Place the ribose unit.|Place the selected base.|Link the base to carbon 1′.|Identify the resulting nucleoside.'],
+['Nucleotide assembly','See how adding a phosphate changes a nucleoside.','Adenosine|Uridine|Cytidine|Guanosine','Nucleoside|Locate 5′|Phosphate|Connect','Place a nucleoside.|Find the 5′ position on the sugar.|Select one phosphate group.|Connect it at 5′ in the diagram.']
+];
+let i=0,n=0,v=0,loss=80,done=[];try{done=JSON.parse(localStorage.lcncPractice||'[]')}catch{}
+const options=()=>data[i][2].split('|'),tools=()=>data[i][3].split('|'),steps=()=>data[i][4].split('|'),sample=()=>options()[v],finished=()=>n===steps().length,fmt=x=>String(x).padStart(2,'0');
+const draw=(s)=>'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" role="img" aria-label="'+data[i][0]+' diagram"><defs><linearGradient id="glass"><stop stop-color="#96cfda" stop-opacity=".55"/><stop offset=".24" stop-color="white" stop-opacity=".8"/><stop offset=".68" stop-color="#edfaff" stop-opacity=".25"/><stop offset="1" stop-color="#88bdcf" stop-opacity=".6"/></linearGradient></defs><ellipse cx="300" cy="265" rx="192" ry="12" fill="#206263" opacity=".08"/>'+s+'</svg>';
+const txt=(x,y,t,size=17)=>'<text text-anchor="middle" x="'+x+'" y="'+y+'" font-size="'+size+'">'+t+'</text>',path=(d,f='none',stroke='#426d80',w=2.5)=>'<path d="'+d+'" fill="'+f+'" stroke="'+stroke+'" stroke-width="'+w+'" stroke-linejoin="round"/>',circ=(x,y,r,f)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'"/>',at=(x,y,s,k=1)=>'<g transform="translate('+x+' '+y+') scale('+k+')">'+s+'</g>',glass='url(#glass)',blue='#5fcce0',teal='#007d75',amber='#df9638';
+function cup(h=0,c=blue){return path('M-62 -95 L-54 -83 V-7 Q-54 0 -47 0 H47 Q54 0 54 -7 V-95 Z',glass)+(h?path('M-51 -'+h+' h102 V-4 H-51Z',c,'none'):'')+path('M-39 -79v63','none','white',5)+[20,35,50,65].map(y=>path('M31 -'+y+'h18')).join('')}
+function tube(h=0,c=blue){return path('M-26 -164H26L22 -154V-22A22 22 0 0 1 -22 -22V-154Z',glass)+(h?path('M-19 -'+h+'H19V-22A19 19 0 0 1 -19 -22Z',c,'none'):'')+path('M-12 -147v115','none','white',4)}
+const funnel=path('M-75 0H75L7 74V108H-7V74Z',glass),drop=c=>'<g class="drop">'+circ(0,0,5,c)+'</g>',dots=(y,c)=>Array.from({length:22},(_,j)=>circ(242+(j*37)%114,y-(j*11)%19,3,c)).join('');
+const crystals=()=>Math.max(0,parseInt(sample())-2*(100-loss)),concs=[2,5,8],sugars=['Adenosine','Uridine','Cytidine','Guanosine'];
+function scene(){
+ let s='',end=finished();
+ if(i===0){
+ s+=at(300,260,cup(end?48:0,'#99ddec'));
+ if(n>=2||!n)s+=at(300,78,funnel);
+ if(n>=3&&n<7)s+=at(465,125,[circ(0,0,56,'#fff')+path('M-56 0H56','none','#82b5b1'),path('M-58 0A58 58 0 0 0 58 0Z','white'),path('M0 0V58A58 58 0 0 0 58 0Z','white'),path('M-54 -17Q0 -45 54 -17L0 49Z','white')+path('M-54 -17Q0 9 54 -17')][n-3]);
+ if(n>=7)s+=path('M237 82Q300 55 363 82L300 144Z','white')+path('M237 82Q300 101 363 82');
+ if(end)s+='<g class="pouring"><g transform="translate(209 48) rotate(52) scale(.56)">'+cup(45,'#9ccbd6')+'</g>'+path('M267 43 Q289 44 296 103','none','#68b8cf',5)+'</g>';
+ if(end)s+=(v<2?path('M275 114H325L300 140Z',v?'#c69d60':'#cad3dc')+txt(420,127,'Residue'):'')+at(300,202,drop(blue))+txt(410,236,'Filtrate');
+ if(!end)s+=at(117,208,cup(55,v===2?'#95daea':'#a4c6ca')+(v<2?at(-300,-268,dots(255,v?'#ab8650':'#eee')):''),.78)+txt(117,238,'Sample');
+ }else if(i===1||i===2){
+ let c=i===1?(end&&v===0?'#222754':amber):(end&&v===0?'#ce542b':'#489ce2');
+ s+=at(300,256,tube(n<2?0:n<3?76:102,n<3?'#d9eaf0':c));
+ if(n===3)s+=at(300,126,drop(c))+at(300,78,path('M-8 -37H8V-8L0 10L-8 -8Z',c)+path('M-12 -55H12V-37H-12Z',teal));
+ if(i===2&&n===4)s+=at(300,263,cup(67,'#aae4ee'),1.45)+txt(455,202,'Bath');
+ if(i===2&&end&&!v)s+=at(300,238,circ(0,0,8,'#963d22')+circ(-9,-6,5,'#a94324'));
+ s+=txt(155,157,sample())+txt(445,157,n>=3?(i===1?'Iodine':'Benedict’s'):'');
+ }else if(i===3){
+ s+=at(300,266,cup(17),2.15);
+ if(n>=2)s+=path('M249 30H351V251H249Z','#fff')+path('M250 213H350');
+ if(n===3)s+=circ(300,213,7,'#5a4169');
+ if(n>=4)s+='<g class="grow">'+circ(300,213-(v?48:96),10,v?'#329765':'#4377c9')+circ(300,213-(v?120:64),9,v?'#efbd2d':'#db5579')+'</g>'+path('M250 53H350','none',teal);
+ if(end)s+=txt(452,54,'Front · 80 mm')+txt(460,215,'Baseline')+txt(149,130,v?'24 / 60 mm':'48 / 32 mm');
+ }else if(i===4){
+ s+=at(300,235,cup(n<2?0:n===2?65:Math.max(6,65*(1-loss/100)),'#b5e7ed'),1.7);
+ if(n>=3)for(let j=0;j<Math.ceil(crystals()/3);j++)s+=at(229+j*31%139,222-j*13%26,path('M0 -10L7 0L0 8L-7 0Z','white','#54928d',1));
+ s+=txt(300,48,(n>=3?100-loss:100)+' g water');
+ }else if(i===5){
+ [0,1,2].forEach((k)=>{let h=[n>=2?115:0,n>=4?115:n===3?28:0,n>=6?115:n===5?28:0][k];s+=at(165+k*135,249,tube(h,k===0||n===3?'#06877d':k===1||n===5?'#62c7bd':'#c0ece6'))+txt(165+k*135,65,'ABC'[k])});
+ s+=path('M102 166H498V182H102Z','#aaccc9')
+ }else if(i===6){
+ s+=path('M126 103L170 71H462L494 103V240H126Z','#bedbdc')+path('M126 103H494V240H126Z','#1b505b')+path('M175 52H237V203H175Z',glass)+path('M180 102H232V198H180Z',n>=4?['#cbe4f2','#7cb9de','#3379ad'][v]:'white')+path('M277 128H462V199H277Z','#e7fff6')+txt(370,173,n<3?'—':end?(concs[v]*.1).toFixed(2)+' AU':'0.00 AU',26)
+ }else{
+ let base=i===8?sample():['Adenine','Uracil','Cytosine','Guanine'][v];
+ s+=path('M197 106L272 82L346 112L313 192H221Z','#c3eee3')+txt(272,91,'O',21)+txt(275,146,i===7?'Sugar':'Ribose')+path('M197 106L154 67H118');
+ if(i===7)s+=txt(317,219,n>=2?'2′':'')+(end?txt(318,251,v?'H':'OH',24):'')+txt(216,219,'OH');
+ if(i===9||i===8&&n>1)s+=path('M413 72H475L506 120L475 169H413L382 120Z','#f9dfb5')+txt(445,126,base);
+ if(i===9||i===8&&n>2)s+=path('M346 112L382 120')+txt(358,97,'1′');
+ if(i===8&&end)s+=txt(298,43,sugars[v],21);if(i===9&&n>=2)s+=txt(153,49,'5′')+(n>=3?circ(72,67,27,'#f4c77e')+txt(72,74,'P',20):'')+(end?path('M99 67H118'):'');
+ }
+ if(i===9&&end)s+=txt(300,246,['AMP','UMP','CMP','GMP'][v],20);if(i===7&&n===1)s+=txt(428,140,'2′ group?');if(n===0)s='<g opacity=".35">'+s+'</g>'+txt(300,42,'Select a tool to begin');
+ return draw(s+txt(300,300,end?'Observation ready':('Step '+(n+1)+' / '+steps().length),16))
+}
+function outcome(){return [
+(v<2?(v?'Sand':'Chalk')+' stays on the filter. ':'No visible residue. ')+'Dissolved sugar passes through with the water. Filtration cannot remove it.',
+v?'The indicator stays yellow-brown. No starch is detected.':'A blue-black colour appears as iodine forms a complex with starch.',
+v?'The solution remains blue. No reducing sugar is detected in this model.':'A brick-red copper(I) oxide precipitate forms. Glucose is a reducing sugar.',
+'Rᶠ = distance travelled by the dye ÷ distance travelled by the solvent front. '+(v?'Green 0.30 · Yellow 0.75':'Blue 0.60 · Pink 0.40')+'. These values apply only to this simulated run.',
+crystals()+' g of crystals at equilibrium. The model assumes 2 g sugar can dissolve per gram of water at a fixed temperature. Change water loss to compare.',
+'A → B → C: '+parseFloat(sample())+' → '+parseFloat(sample())/10+' → '+parseFloat(sample())/100+' mM. Each dilution reduces concentration tenfold. Tube colours are illustrative.',
+'The simulated calibration is A = 0.10 × c, with c in mM. This sample contains '+concs[v]+' mM. The blank corrects for background absorption.',
+v?'2′-Deoxyribose has H in place of the 2′ hydroxyl group.':'Ribose carries an OH group at carbon 2′.',
+'Ribose + '+sample().toLowerCase()+' gives the structure of '+sugars[v].toLowerCase()+'. A nucleoside has no phosphate.',
+sample()+' 5′-monophosphate ('+['AMP','UMP','CMP','GMP'][v]+'). Adding a phosphate unit to the diagram changes the nucleoside into a nucleotide.'
+][i]}
+function start(k){
+ i=k;n=v=0;loss=80;
+ $('#choose').value=i;$('#num').textContent='Activity '+fmt(i+1)+' / 10';$('h2').textContent=data[i][0];$('#aim').textContent=data[i][1];
+ $('#settings').innerHTML='<select id="sample" aria-label="Sample">'+options().map(o=>'<option>'+o+'</option>').join('')+'</select>'+(i===4?'<label>Water loss <input type="range" min="0" max="95" step="5" value="80"><output>80%</output></label>':'');
+ $('#sample').onchange=e=>{v=e.target.selectedIndex;n=0;render()};
+ if(i===4)$('input').oninput=e=>{loss=+e.target.value;$('output').textContent=loss+'%';render()};
+ render()
+}
+function activate(k){
+ if(finished())return;
+ let target=i===7&&n===2?2+v:n;
+ if(k!==target){$('#hint').className='warn';$('#hint').textContent=i===7&&n===2?'Try again. DNA has one fewer oxygen than RNA at 2′.':'Not yet. '+steps()[n];return}
+ n++;if(finished()&&!done.includes(i)){done.push(i);try{localStorage.lcncPractice=JSON.stringify(done)}catch{}}
+ render();
+ if(finished())$('#result').scrollIntoView({block:'nearest'})
+}
+function icon(t){
+ let art=/Funnel/.test(t)?at(0,51,funnel,.85):/Fold|paper|cone|strip/.test(t)?path('M-48 54H48V165H-48Z','#fff')+path('M-48 54L48 165'): /tube|Tube|Cuvette/.test(t)?at(0,175,tube(68),.8):/Iodine|reagent|sample|Transfer|Fill|Spot|solution|Pour|Stock/.test(t)?path('M-13 40H13V99L0 119L-13 99Z','#bce4db')+circ(0,151,13,teal):/beaker|Beaker|Chamber|Dish/.test(t)?at(0,158,cup(40)):path('M-52 110L-26 65H26L52 110L26 155H-26Z','#d2efe7')+circ(0,110,12,teal);
+ return '<svg viewBox="-80 26 160 176" aria-hidden="true">'+art.replaceAll('url(#glass)','#dff4f5').replaceAll('stroke-width="2.5"','stroke-width="6"')+'</svg>'
+}
+function render(){
+ const end=finished();$('#bench').innerHTML=scene();$('#task').textContent=end?'Observation':steps()[n];$('#hint').className='';$('#hint').textContent=end?'Change the sample to compare results.':'Tap a tool or drag it onto the workbench.';
+ $('.rail').innerHTML=steps().map((_,k)=>'<i class="'+(k<n?'on':'')+'"></i>').join('');
+ $('#tools').replaceChildren();
+ tools().forEach((t,k)=>{let b=document.createElement('button');b.innerHTML=icon(t)+t;b.disabled=end||k<n&&!(i===7&&k===2);b.draggable=!b.disabled;b.onclick=()=>activate(k);b.ondragstart=e=>e.dataTransfer.setData('text/plain',String(k));if(b.disabled)b.className='done';$('#tools').append(b)});
+ $('#result').innerHTML=end?'<h3>'+sample()+'</h3><p>'+outcome()+'</p><div class="row"><button id="again">Repeat</button><button class="primary" id="next">'+(i===9?'First activity':'Next activity')+' →</button></div>':'';
+ if(end){$('#again').onclick=()=>{n=0;render()};$('#next').onclick=()=>go((i+1)%10)}
+ $('nav').innerHTML=data.map((d,k)=>'<button aria-current="'+(i===k)+'"><b>'+(done.includes(k)?'✓':fmt(k+1))+'</b>'+d[0]+'</button>').join('');
+ document.querySelectorAll('nav button').forEach((b,k)=>b.onclick=()=>go(k));$('#score').textContent=done.length+' of 10 completed'
+}
+function go(k){history.replaceState(null,'','#activity-'+(k+1));start(k);window.scrollTo(0,0)}
+$('#choose').innerHTML=data.map((d,k)=>'<option value="'+k+'">'+fmt(k+1)+' · '+d[0]+'</option>').join('');
+$('#choose').onchange=e=>go(+e.target.value);$('#reset').onclick=()=>start(i);
+$('#bench').ondragover=e=>{e.preventDefault();$('#bench').classList.add('over')};$('#bench').ondragleave=()=>$('#bench').classList.remove('over');$('#bench').ondrop=e=>{e.preventDefault();$('#bench').classList.remove('over');let key=e.dataTransfer.getData('text/plain');if(/^\d$/.test(key))activate(+key)};
+start(Math.min(9,Math.max(0,(parseInt(location.hash.split('-')[1])||1)-1)))
+</script></body></html>
