@@ -21,8 +21,14 @@ function refresh(){
  for(const yr of [...new Set([...papers.values()].map(p=>p.date.slice(0,4)))].sort().reverse())y.add(new Option(yr,yr));
  y.value=val;render()
 }
-try{for(const p of JSON.parse(localStorage.getItem('lcnc-new')||'[]'))if(!papers.has(p.doi))papers.set(p.doi,{...p,file:null})}catch{}
-q.oninput=y.onchange=render;refresh();
+let checked=0;
+function valid(p){return p&&typeof p.doi==='string'&&/^10\.\d{4,9}\/[-a-z0-9._();/:]{1,250}$/i.test(p.doi)&&typeof p.date==='string'&&/^\d{4}(-\d{2}){0,2}$/.test(p.date)&&typeof p.title==='string'&&typeof p.journal==='string'&&Array.isArray(p.authors)&&p.authors.every(x=>typeof x==='string')}
+try{const cache=JSON.parse(localStorage.getItem('lcnc-pubs-v3'));
+if(Array.isArray(cache.items)&&cache.items.length<=100&&cache.items.every(valid)){
+for(const {doi,date,title,journal,authors} of cache.items)if(!papers.has(doi))papers.set(doi,{doi,date,title,journal,authors,kind:'article',file:null});
+if(Number.isSafeInteger(cache.time)&&cache.time<=Date.now())checked=cache.time;
+}}catch{}
+let wait;q.oninput=()=>{clearTimeout(wait);wait=setTimeout(render,120)};y.onchange=render;refresh();
 const requested=new URLSearchParams(location.search).get('doi');
 function show(p){
  const section=$('#publications');section.className='record';
@@ -37,13 +43,14 @@ function parse(r){
 async function update(){
  if(requested&&papers.has(requested)){const p=papers.get(requested);return p.file?location.replace(p.file):show(p)}
  if(requested&&!/^10\.\d{4,9}\/[-a-z0-9._();/:]+$/i.test(requested))return;
+ if(!requested&&Date.now()-checked<21600000){status.textContent='Crossref checked · '+new Date(checked).toLocaleDateString('en-GB');return}
  status.textContent='Checking Crossref for updates…';
  const path=requested?'/'+encodeURIComponent(requested):'?filter=orcid:'+id+',type:journal-article&sort=published&order=desc&rows=100';
  const res=await fetch('https://api.crossref.org/works'+path,{signal:AbortSignal.timeout(18000)});
  if(!res.ok)throw Error(); const {message}=await res.json();
  if(requested){const p=parse(message);if(p?.doi===requested)return show(p);throw Error()}
- for(const r of message.items){const p=parse(r);if(p&&!papers.has(p.doi))papers.set(p.doi,p)}
- try{localStorage.setItem('lcnc-new',JSON.stringify([...papers.values()].filter(p=>!p.file)))}catch{}
+ for(const r of message.items){const p=parse(r);if(valid(p)&&!papers.has(p.doi))papers.set(p.doi,p)}
+ try{localStorage.setItem('lcnc-pubs-v3',JSON.stringify({time:Date.now(),items:[...papers.values()].filter(p=>!p.file).slice(0,100)}))}catch{}
  refresh();status.textContent='Crossref checked · '+new Date().toLocaleDateString('en-GB')+' · ORCID updates · Citation counts from OpenAlex, Dec 2026';
 }
 update().catch(()=>status.textContent='Crossref unavailable · Showing saved publications from December 2026.');

@@ -35,7 +35,7 @@ draw().catch(()=>{$('#joint').innerHTML='<a href="publications.html">Open the pu
  const stamp=document.getElementById('asof');if(!stamp)return;
  const key='lcnc-author-v1';let record;
  try{record=JSON.parse(localStorage.getItem(key))}catch{}
- if(!record||Date.now()-record.time>86400000){
+ if(!Array.isArray(record?.values)||record.values.length!==4||!record.values.every(Number.isSafeInteger)||!Number.isSafeInteger(record.time)||record.time>Date.now()||!Number.isFinite(Date.parse(record.date))||Date.now()-record.time>86400000){
  const resp=await fetch('https://api.openalex.org/authors/A5032116383',{signal:AbortSignal.timeout(9000)});
  if(!resp.ok)return;
  const a=await resp.json();if(a.orcid!=='https://orcid.org/0000-0001-7964-9117')return;
